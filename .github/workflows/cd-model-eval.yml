@@ -1,0 +1,41 @@
+name: CD - Model Evaluation Gate
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "src/**"
+      - "sql/**"
+      - "requirements.txt"
+  workflow_dispatch:
+
+jobs:
+  evaluate-models:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download MIMIC-IV Demo v2.2
+        run: |
+          mkdir -p data/raw
+          curl -sL -o data/raw/mimic-iv-demo-2.2.zip \
+            "https://physionet.org/static/published-projects/mimic-iv-demo/mimic-iv-clinical-database-demo-2.2.zip"
+          unzip -q -o data/raw/mimic-iv-demo-2.2.zip -d data/raw/
+
+      - name: Run End-to-End SQL + NLP + ML Pipeline
+        run: |
+          python -m src.run_pipeline --skip-bert-download || python -m src.run_pipeline
+          test -f models/metrics.json
+          cat models/metrics.json
