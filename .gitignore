@@ -8,7 +8,7 @@ __pycache__/
 htmlcov/
 
 # Data & Models (large binaries / raw archives)
-data/raw/*.zip
+data/raw/
 data/processed/*.duckdb
 data/processed/*.parquet
 models/*.joblib
