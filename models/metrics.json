@@ -1,0 +1,25 @@
+{
+  "cohort_size": 120,
+  "readmitted_30d_positive": 17,
+  "bert_enabled": true,
+  "metrics": {
+    "StructuredBaseline": {
+      "auroc": 0.6162,
+      "auprc": 0.2403,
+      "recall_at_high_risk": 0.4706,
+      "brier_score": 0.1197
+    },
+    "ClinicalNLPOnly": {
+      "auroc": 0.6608,
+      "auprc": 0.2049,
+      "recall_at_high_risk": 0.4118,
+      "brier_score": 0.1188
+    },
+    "MultimodalFusion": {
+      "auroc": 0.5848,
+      "auprc": 0.1793,
+      "recall_at_high_risk": 0.4118,
+      "brier_score": 0.1214
+    }
+  }
+}

@@ -175,14 +175,14 @@ class ReadmissionPredictor:
             )
         lr = LogisticRegression(
             class_weight="balanced",
-            C=0.2,
+            C=0.08,
             max_iter=2000,
             random_state=self.random_state,
         )
         clf = VotingClassifier(
             estimators=[("gbdt", gbdt), ("lr", lr)],
             voting="soft",
-            weights=[1, 3],
+            weights=[1, 4],
         )
         pipe = Pipeline(
             [
@@ -193,8 +193,8 @@ class ReadmissionPredictor:
             ]
         )
         grid = {
-            "select__k": [15, 25, 35],
-            "clf__weights": [[1, 3], [1, 4], [1, 2]],
+            "select__k": [8, 12, 18],
+            "clf__weights": [[1, 4], [1, 6], [1, 3]],
         }
         return pipe, grid
 
