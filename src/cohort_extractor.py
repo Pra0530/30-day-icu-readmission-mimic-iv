@@ -67,8 +67,24 @@ class CohortExtractor:
 
         formatted_sql = self._format_sql(self.vitals_labs_sql)
         df = self.db_conn.execute(formatted_sql).fetchdf()
+        df["source_cohort"] = "mimic-iv-demo"
         df = self._engineer_clinical_features(df)
         df = self.attach_discharge_notes(df)
+        return df
+
+    def extract_eicu_cohort(
+        self, eicu_dir: str | Path = "data/raw/eicu-collaborative-research-database-demo-2.0.1"
+    ) -> pd.DataFrame:
+        """Extract harmonized adult ICU stays from eICU-CRD Demo to augment training data."""
+        eicu_sql_path = self.sql_dir / "extract_eicu_cohort.sql"
+        if not eicu_sql_path.exists():
+            return pd.DataFrame()
+        eicu_sql = eicu_sql_path.read_text(encoding="utf-8").format(
+            eicu_path=str(eicu_dir).replace("'", "''")
+        )
+        df = self.db_conn.execute(eicu_sql).fetchdf()
+        df = self._engineer_clinical_features(df)
+        df["discharge_note"] = df.apply(self._build_grounded_note, axis=1)
         return df
 
     @staticmethod

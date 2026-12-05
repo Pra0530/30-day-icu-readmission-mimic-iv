@@ -1,25 +1,26 @@
 {
   "cohort_size": 120,
+  "augmented_training_stays": 2386,
   "readmitted_30d_positive": 17,
   "bert_enabled": true,
   "metrics": {
     "StructuredBaseline": {
-      "auroc": 0.6162,
-      "auprc": 0.2403,
-      "recall_at_high_risk": 0.4706,
-      "brier_score": 0.1197
+      "auroc": 0.6551,
+      "auprc": 0.3244,
+      "recall_at_high_risk": 0.5882,
+      "brier_score": 0.1218
     },
     "ClinicalNLPOnly": {
-      "auroc": 0.6608,
-      "auprc": 0.2049,
-      "recall_at_high_risk": 0.4118,
-      "brier_score": 0.1188
+      "auroc": 0.5631,
+      "auprc": 0.2392,
+      "recall_at_high_risk": 0.3529,
+      "brier_score": 0.126
     },
     "MultimodalFusion": {
-      "auroc": 0.5848,
-      "auprc": 0.1793,
-      "recall_at_high_risk": 0.4118,
-      "brier_score": 0.1214
+      "auroc": 0.6933,
+      "auprc": 0.3712,
+      "recall_at_high_risk": 0.4706,
+      "brier_score": 0.1156
     }
   }
 }
